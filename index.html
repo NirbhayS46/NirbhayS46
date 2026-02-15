@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StyleTwin AI | AI Fashion Twin + Virtual Try-On</title>
+    <meta
+      name="description"
+      content="Create a personalized AI fashion twin from your photo and test curated outfits with instant fit insights."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <p class="badge">AI-Powered Fashion Platform</p>
+      <h1>StyleTwin AI</h1>
+      <p class="subtitle">
+        Build your AI twin from a photo, then virtually try real outfit styles with fit recommendations.
+      </p>
+    </header>
+
+    <main class="container">
+      <section class="panel" aria-labelledby="twin-title">
+        <div class="panel-header">
+          <h2 id="twin-title">🤖 AI Twin Creation</h2>
+          <p>Upload your photo, set your profile, and generate your personalized AI twin card.</p>
+        </div>
+
+        <div class="grid twin-grid">
+          <label class="upload-zone" for="avatarUpload">
+            <input id="avatarUpload" type="file" accept="image/png,image/jpeg,image/webp" />
+            <strong>Upload your image</strong>
+            <span>PNG, JPG, WEBP up to 10MB</span>
+          </label>
+
+          <div class="preview-card">
+            <p class="section-label">Photo Preview</p>
+            <img id="avatarPreview" alt="Uploaded avatar preview" />
+            <div id="emptyState" class="empty-state">No image uploaded yet.</div>
+          </div>
+        </div>
+
+        <div class="grid controls">
+          <label>
+            Style Persona
+            <select id="stylePersona">
+              <option value="minimal">Minimal Chic</option>
+              <option value="streetwear">Streetwear</option>
+              <option value="luxury">Luxury</option>
+              <option value="sporty">Sporty</option>
+            </select>
+          </label>
+
+          <label>
+            Body Frame
+            <select id="bodyFrame">
+              <option value="athletic">Athletic</option>
+              <option value="classic">Classic</option>
+              <option value="petite">Petite</option>
+              <option value="curvy">Curvy</option>
+            </select>
+          </label>
+
+          <label>
+            Occasion
+            <select id="occasion">
+              <option value="daily">Daily Wear</option>
+              <option value="party">Party</option>
+              <option value="formal">Formal</option>
+              <option value="travel">Travel</option>
+            </select>
+          </label>
+
+          <button id="generateTwin" type="button">Generate AI Twin</button>
+        </div>
+
+        <p id="statusMessage" class="status" role="status" aria-live="polite"></p>
+
+        <div id="twinResult" class="twin-result hidden">
+          <div class="model-card" id="modelCard">
+            <div class="model-face">3D</div>
+            <div>
+              <h3 id="twinName">Your AI Twin</h3>
+              <p id="twinTraits"></p>
+              <small id="twinId"></small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="tryon-title">
+        <div class="panel-header">
+          <h2 id="tryon-title">👗 Virtual Try-Ons</h2>
+          <p>Select an outfit to preview it on your AI twin.</p>
+        </div>
+
+        <div class="outfit-list" id="outfitList"></div>
+
+        <div class="tryon-stage">
+          <div class="avatar-stack">
+            <img id="tryOnAvatar" alt="Avatar for virtual outfit try-on" />
+            <svg id="outfitOverlay" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet"></svg>
+            <div id="stageFallback" class="empty-state">Generate your AI twin to start virtual try-ons.</div>
+          </div>
+
+          <aside class="fit-notes" id="fitNotes">
+            <h3>Fit Insights</h3>
+            <p>Pick an outfit to get AI-generated fit guidance.</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Prototype demo • No image leaves your browser in this version.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
